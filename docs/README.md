@@ -1,43 +1,29 @@
-# Índice de Documentación — Triager-Omega
+# Documentación — Triager-Omega
 
-Guía de navegación del corpus de documentación del proyecto, organizado por propósito y vigencia.
-
----
-
-## 1. Tesis y Propuesta Formal (`docs/tesis/`)
-
-Documentos consolidados y capítulos que fundamentan la memoria / propuesta de tesis:
-
-- [**01 — Tesis: Estado, Propuesta y Corrida Oficial**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/01-tesis-propuesta.md): Encuadre formal, preguntas de investigación, diseño experimental para publicación.
-- [**02 — Destilación Semántica**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/02-destilacion-semantica.md): Fundamento y evolución de la destilación LLM con taxonomía diagnóstica `[FL][SY][CP]`.
-- [**03 — CBR de Recuperación, Entrenamiento y Resultados**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/03-cbr-y-resultados.md): Fundamentos del Case-Based Reasoning real (recuperación zero-shot vs clasificación densa) y validaciones.
-- [**04 — Comparativas: OpenJ9, TriagerX y Mejoras al IBR**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/04-comparativas.md): Análisis comparativo head-to-head contra los baselines de la literatura.
-- [**05 — Infraestructura y Setup**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/05-infraestructura.md): Configuración de hardware (Apple Silicon MPS, CUDA), backends de inferencia y minería.
-- [**Guion de Presentación (10 min)**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/presentacion-guion-10min.md): Guion de defensa oral y banco de preguntas/respuestas.
-- [**Pipelines Interactivos**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/pipelines.html) y [**Resumen del Proyecto**](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/resumen-proyecto.html): Vistas HTML de diagramas y flujos.
+Guía de navegación de la documentación técnica y experimental del proyecto.
 
 ---
 
-## 2. Resultados Experimentales y Tareas en Curso (`docs/experimental/`)
+## 1. Arquitectura y Metodología (`docs/architecture/`)
 
-Reportes de experimentos específicos, barridos de hiperparámetros y hojas de trabajo activas:
-
-- [**Resultados CBR en TypeScript**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/typescript-cbr-resultados.md): Récord experimental (Hit@1 0.3354 vs TriagerX 0.3240).
-- [**Resultados y Mejoras IBR en OpenJ9**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/openj9-mejoras-ibr-resultados.md): Retuning de interaction points y mitigaciones en OpenJ9.
-- [**Explicación Comparativa OpenJ9**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/openj9-comparativa-explicada.md): Análisis cualitativo de predicciones.
-- [**CBR de Recuperación (Notas de diseño)**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/cbr-recuperacion.md): Formulación matemática del recuperador y agregación por voto.
-- [**Resultados de Entrenamiento CUDA**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/resultados-cuda.md): Métricas de corrida en GPU NVIDIA (RTX 5060).
-- [**Tarea Pendiente: Evaluación Mozilla**](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/pendiente-evaluacion-mozilla.md): Hoja de ruta para completar la evaluación de destilación + CBR zero-shot en el corpus Bugzilla.
+- [**Destilación Semántica**](architecture/semantic-distillation.md): Taxonomía diagnóstica `[FL][SY][CP]` con LLM, evolución de prompts y validación frente a texto crudo.
+- [**CBR de Recuperación y Resultados**](architecture/cbr-retrieval.md): Fundamentos del Case-Based Reasoning por recuperación zero-shot vs. clasificación densa y validaciones cruzadas.
+- [**Análisis Comparativo (OpenJ9 y TriagerX)**](architecture/comparative-analysis.md): Comparativas head-to-head contra baselines de la literatura y mejoras al IBR.
+- [**Pipelines Interactivos**](architecture/pipelines.html) y [**Resumen del Proyecto**](architecture/resumen-proyecto.html): Diagramas HTML autocontenidos de la arquitectura y flujos.
 
 ---
 
-## 3. Bitácoras y Notas Históricas (`docs/bitacoras/`)
+## 2. Reportes Experimentales (`docs/experimental/`)
 
-Registro de notas de trabajo activas y bitácoras de laboratorio. Las 15 notas previas de investigación fueron completamente consolidadas e integradas en los capítulos formales de [`docs/tesis/`](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis), y sus borradores fuente se preservan en `docs/bitacoras/_archive/`.
+- [**Resultados CBR en TypeScript**](experimental/typescript-cbr-resultados.md): Evaluación comparativa en Microsoft TypeScript (`Hit@1`, `Hit@5`, `Hit@10`, `MRR`).
+- [**Resultados y Mejoras IBR en OpenJ9**](experimental/openj9-mejoras-ibr-resultados.md): Decorrelación léxica (BM25), RRF, gating y retuning de *interaction points* en OpenJ9.
+- [**Explicación Comparativa OpenJ9**](experimental/openj9-comparativa-explicada.md): Resumen comparativo componente a componente frente a TriagerX.
+- [**CBR de Recuperación (Notas de diseño)**](experimental/cbr-recuperacion.md): Formulación matemática del recuperador y agregación por voto.
+- [**Resultados de Entrenamiento CUDA**](experimental/resultados-cuda.md): Métricas de entrenamiento y evaluación en GPU NVIDIA (piloto Mozilla).
 
 ---
 
-## 4. Schemas y Datasets (`docs/schemas/`)
+## 3. Esquemas de Datos (`docs/schemas/`)
 
-- [**BUG_REPO_SCHEMA.md**](file:///Users/sebastian/Documents/Python/triager-omega/docs/schemas/BUG_REPO_SCHEMA.md): Schema detallado de los datasets de Mozilla Bugzilla (`Bug_meta_data`, `Contribution_information`, `Bug_Report_Comments`).
-- [**DESCRIPCION_DATASETS.md**](file:///Users/sebastian/Documents/Python/triager-omega/docs/schemas/DESCRIPCION_DATASETS.md): Guía de columnas, tipos y volumen de datos curados.
+- [**BUG_REPO_SCHEMA.md**](schemas/BUG_REPO_SCHEMA.md): Esquema de los datasets de Mozilla Bugzilla (`Bug_meta_data`, `Contribution_information`, `Bug_Report_Comments`).
+- [**DESCRIPCION_DATASETS.md**](schemas/DESCRIPCION_DATASETS.md): Guía de columnas, tipos y volumen de los datasets curados.

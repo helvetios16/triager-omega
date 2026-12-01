@@ -13,9 +13,29 @@ wheels/
 .env
 
 # Project artifacts and data (root only; keep src/triager_omega/data versionable)
-/artifacts/
+/artifacts/*
+!/artifacts/README.md
+!/artifacts/openj9/
+/artifacts/openj9/*
+!/artifacts/openj9/distilled/
+/artifacts/openj9/distilled/*
+!/artifacts/openj9/distilled/openj9_train.parquet
+!/artifacts/openj9/distilled/openj9_test.parquet
+!/artifacts/openj9/distilled/openj9_train_provenance.parquet
+!/artifacts/openj9/distilled/openj9_test_provenance.parquet
+!/artifacts/typescript/
+/artifacts/typescript/*
+!/artifacts/typescript/distilled/
+/artifacts/typescript/distilled/*
+!/artifacts/typescript/distilled/ts_train_union.parquet
+!/artifacts/typescript/distilled/ts_test.parquet
+!/artifacts/typescript/distilled/ts_train_union_provenance.parquet
+!/artifacts/typescript/distilled/ts_test_provenance.parquet
 /data/
 *.parquet
+!/artifacts/openj9/distilled/openj9_*.parquet
+!/artifacts/typescript/distilled/ts_train_union*.parquet
+!/artifacts/typescript/distilled/ts_test*.parquet
 
 # macOS
 .DS_Store
@@ -25,5 +45,5 @@ wheels/
 2508.16860v2.pdf
 
 # Archivos internos — no publicar
-docs/presentacion-guion-10min.md
+docs/_privado/
 tareas.md

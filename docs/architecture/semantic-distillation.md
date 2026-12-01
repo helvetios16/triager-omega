@@ -1,5 +1,3 @@
-<!-- Merged from: bitacora-destilacion-llm-ts-openj9.md, piloto-destilacion-agy-openj9.md, mejora-destilacion-paralela.md, correccion-destilacion-deberta-descartado.md, registro-constancia-y-verificacion-ts.md, sesion-2026-06-08.md -->
-
 # 02 — Destilación Semántica: Bitácora, Pilotos y Correcciones
 
 ## Tabla de contenidos

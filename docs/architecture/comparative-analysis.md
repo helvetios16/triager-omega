@@ -1,5 +1,3 @@
-<!-- Merged from: comparacion-openj9-que-tan-similar.md, comparacion-triagerx-openj9.md, openj9-comparativa-explicada.md, openj9-mejoras-ibr-resultados.md, triagerx-reimplementacion-hallazgos.md -->
-
 # 04 — Comparativas: OpenJ9, TriagerX y Mejoras al IBR
 
 ## Tabla de contenidos

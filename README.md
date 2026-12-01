@@ -37,17 +37,28 @@ flowchart TD
 
 ---
 
-## 2. Resultados Experimentales Frente al Estado del Arte
+## 2. Resultados Experimentales (Tesis)
 
-Evaluación head-to-head frente a **TriagerX** (publicado y re-ejecutado con rigor temporal):
+Evaluación bajo corte temporal estricto (referencias de **TriagerX** contextuales por diferencias de partición):
 
-| Dataset | Configuración | Top-1 (Hit@1) | Hit@5 | Hit@10 | MRR | Estado |
-|---|---|---|---|---|---|---|
-| **TypeScript** (40 clases) | TriagerX Paper (Ensemble 2 Transf. + 3 CNN) | 0.3240 | — | — | — | Baseline de literatura |
-| **TypeScript** | **Triager-Omega (Distilled + Hybrid BM25+MPNet)** | **0.3354** | **0.6511** | **0.7740** | **0.4851** | **Nuevo récord (+1.14 pp)** |
-| **OpenJ9** (50 clases) | TriagerX Paper (Re-ejecución) | 0.2810 | — | — | — | Baseline de literatura |
-| **OpenJ9** | **Triager-Omega (Distilled + Hybrid CBR + IBR)** | **0.2940** | **0.5843** | **0.6854** | **0.4190** | **Nuevo récord (+1.30 pp)** |
-| **Mozilla** (Piloto 20 devs) | Triager-Omega (Raw CBR + IBR Retuned) | **0.7337** | **0.9598** | **0.9876** | **0.8350** | Validado; corrida completa en curso |
+| Dataset | Configuración | Top-1 | Top-5 | Top-10 | MRR | Significancia vs. contenido |
+|---|---|---:|---:|---:|---:|---|
+| **Eclipse OpenJ9** ($n=534$, 51 clases) | Contenido destilado híbrido ($k=30, \tau=2$, `sum`) | 0.3034 | 0.6180 | 0.7322 | 0.4437 | — |
+| **Eclipse OpenJ9** | **Sistema completo + IBR estricto ($W_f=0.65$)** | **0.3127** | **0.6199** | **0.7397** | **0.4563** | $p > 0.12$ (no sig.) |
+| **Microsoft TypeScript** ($n=1112$, 40 clases) | Contenido destilado híbrido ($k=50, \tau=2$, `sum`) | 0.3282 | 0.5926 | 0.7230 | 0.4535 | — |
+| **Microsoft TypeScript** | **Sistema completo + IBR estricto ($W_f=0.8$, val.)** | **0.3525** | **0.6385** | **0.7392** | **0.4863** | $p \le 0.0007$ (sig.) |
+
+---
+
+## 2.1 Paquete de Replicación y Trazas de Destilación
+
+Siguiendo las guías de reporte para estudios empíricos con LLMs (*Baltes et al., EMSE 2027*), este repositorio incluye los artefactos de destilación y trazas de sesión en formato Parquet (~18,3 MB totales) para reproducir los resultados sin re-invocar la API externa:
+
+- **Modelo y configuración:** `DeepSeek-V4.1-Flash-1017` (alias API `deepseek-flash`), `temperature=0.0`, `response_format={"type": "json_object"}`, `thinking={"type": "disabled"}`, truncamiento de cuerpo a `1500` caracteres, *few-shot* (2 ejemplos fijos en `system`), `0` *fallbacks* (ejecutado entre septiembre y octubre de 2026).
+- **Prompts exactos:** `scripts/distill/distill_deepseek_openj9.ts` y `scripts/distill/distill_deepseek_ts.ts`.
+- **Artefactos versionados (`artifacts/{openj9,typescript}/distilled/`):**
+  - `openj9_train.parquet` (`3 348` filas), `openj9_test.parquet` (`534` filas), `ts_train_union.parquet` (`9 831` filas) y `ts_test.parquet` (`1 115` filas): contienen `issue_number`, `owner`, `raw_text`, `distilled_json`, `distilled_text`, `fallback`, `latency_ms`, `model` y métricas de tokens.
+  - `*_provenance.parquet`: registro de constancia con taxonomía extraída (`component`, `subsystem`, `symptoms`, `capabilities`), `model`, `latency_ms` y `fallback`.
 
 ---
 
@@ -74,12 +85,11 @@ triager-omega/
 │   ├── tools/                     # Scripts de validación de conexión a APIs
 │   └── README.md                  # Catálogo detallado de scripts
 │
-├── docs/                          # Documentación formal y experimental
-│   ├── tesis/                     # Capítulos 01 al 05 de la memoria y guion de presentación
+├── docs/                          # Documentación técnica y experimental
+│   ├── architecture/              # Metodología, comparativas y diagramas HTML
 │   ├── experimental/              # Reportes de benchmarks y barridos de hiperparámetros
-│   ├── bitacoras/                 # Bitácoras de laboratorio y decisiones arquitectónicas
 │   ├── schemas/                   # Schemas detallados de las fuentes de datos
-│   └── README.md                  # Índice y sitemap de documentación
+│   └── README.md                  # Índice de documentación
 │
 ├── artifacts/                     # Salidas experimentales particionadas
 │   ├── mozilla/                   # Splits, interacciones y piloto de Bugzilla
@@ -136,8 +146,6 @@ bun run scripts/distill/distill_deepseek_ts.ts --csv artifacts/typescript/ts_tra
 
 ## 5. Tareas Pendientes
 
-- [x] Marco teórico formal y diseño de la corrida oficial ([`docs/tesis/01-tesis-propuesta.md`](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/01-tesis-propuesta.md)).
-- [x] Implementación y retuning de Interaction Points en IBR ([`docs/tesis/04-comparativas.md`](file:///Users/sebastian/Documents/Python/triager-omega/docs/tesis/04-comparativas.md)).
-- [x] Destilación y CBR híbrido en OpenJ9 (Récord 0.2940 Top-1).
-- [x] Destilación y CBR híbrido en TypeScript (Récord 0.3354 Top-1).
-- [ ] Destilación semántica especializada y evaluación CBR de recuperación en Mozilla Bugzilla (Hoja de ruta en [`docs/experimental/pendiente-evaluacion-mozilla.md`](file:///Users/sebastian/Documents/Python/triager-omega/docs/experimental/pendiente-evaluacion-mozilla.md)).
+- [x] Implementación y retuning de Interaction Points en IBR ([`docs/architecture/comparative-analysis.md`](docs/architecture/comparative-analysis.md)).
+- [x] Destilación con `DeepSeek-V4.1-Flash-1017` y evaluación CBR + IBR bajo corte temporal estricto en OpenJ9 y TypeScript.
+- [ ] Destilación semántica especializada y evaluación CBR de recuperación en Mozilla Bugzilla.
