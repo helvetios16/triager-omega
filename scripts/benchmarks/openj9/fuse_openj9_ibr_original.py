@@ -88,8 +88,14 @@ def _select_weight(curves: list[dict]) -> float:
     return float(selected["weight"])
 
 
+def _ranks(scores: np.ndarray, true_idx: np.ndarray) -> list[int]:
+    order = np.argsort(-scores, axis=1, kind="stable")
+    return (order == true_idx[:, None]).argmax(axis=1).tolist()
+
+
 def _evaluate_split(train_path: Path, query_path: Path, nis_path: Path, args, weights: list[float],
-                    cbr_train_path: Path | None = None, cbr_query_path: Path | None = None):
+                    cbr_train_path: Path | None = None, cbr_query_path: Path | None = None,
+                    *, collect_ranks: bool = False):
     train = _read_split(train_path)
     query = _read_split(query_path)
     cbr_train = _read_split(cbr_train_path or train_path)
@@ -123,8 +129,16 @@ def _evaluate_split(train_path: Path, query_path: Path, nis_path: Path, args, we
     fuser = make_fuser(nps, nis, "linear", 60, None)
     curves = [{"gate": None, "weight": weight, "metrics": rank_metrics(fuser(weight), true_idx)}
               for weight in weights]
-    return {"curves": curves, "cbr_only": rank_metrics(nps, true_idx),
-            "ibr_only": rank_metrics(nis, true_idx)}
+    out = {"curves": curves, "cbr_only": rank_metrics(nps, true_idx),
+           "ibr_only": rank_metrics(nis, true_idx)}
+    if collect_ranks:
+        out["per_query_ranks"] = {
+            "issue_ids": [int(v) for v in query.issue_number],
+            "cbr_ranks": _ranks(nps, true_idx),
+            "ibr_ranks": _ranks(nis, true_idx),
+            "fused_ranks": {str(w): _ranks(fuser(w), true_idx) for w in weights},
+        }
+    return out
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -164,8 +178,23 @@ def run(args: argparse.Namespace) -> dict:
                           cbr_paths["cbr_traininner_csv"], cbr_paths["cbr_val_csv"])
     # Select only on validation: maximize Hit@1, then MRR, then prefer lower weight.
     selected_weight = _select_weight(val["curves"])
+    ranks_output = getattr(args, "ranks_output", None)
     test = _evaluate_split(test_train, test_query, Path(args.test_ibr), args, [selected_weight],
-                           cbr_paths["cbr_train_csv"], cbr_paths["cbr_test_csv"])
+                           cbr_paths["cbr_train_csv"], cbr_paths["cbr_test_csv"],
+                           collect_ranks=bool(ranks_output))
+    if ranks_output:
+        rpath = Path(ranks_output)
+        if rpath.exists():
+            raise FileExistsError(f"Refusing to overwrite ranks output: {rpath}")
+        rpath.parent.mkdir(parents=True, exist_ok=True)
+        ranks_payload = {
+            "issue_ids": test["per_query_ranks"]["issue_ids"],
+            "selected_weight": selected_weight,
+            "cbr_ranks": test["per_query_ranks"]["cbr_ranks"],
+            "ibr_ranks": test["per_query_ranks"]["ibr_ranks"],
+            "fused_ranks": test["per_query_ranks"]["fused_ranks"][str(selected_weight)],
+        }
+        rpath.write_text(json.dumps(ranks_payload, indent=2) + "\n", encoding="utf-8")
     result = {
         "protocol": "traininner->val selects fixed W_f by Hit@1, then MRR, then smaller weight; train->test evaluated only at selected weight",
         "cbr": {"mode": args.cbr_mode, "vote": "sum", "top_k": args.cbr_topk,
@@ -212,6 +241,7 @@ def main() -> None:
     parser.add_argument("--allow-original-temporal", action="store_true",
                         help="explicitly allow original IBR temporal policy (not prospectively valid)")
     parser.add_argument("--output", required=True, help="new JSON path; existing files are never overwritten")
+    parser.add_argument("--ranks-output", help="optional JSON path for per-query test ranks (CBR, IBR, fused)")
     run(parser.parse_args())
 
 

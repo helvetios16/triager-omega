@@ -36,8 +36,10 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
+import threading
 import time
 
 import pandas as pd
@@ -63,18 +65,32 @@ class _GitHub:
     def __init__(self, repo: str, token: str, cfg=settings):
         self.repo = repo
         self.base = cfg.github_api_base
-        self.session = requests.Session()
-        self.session.headers.update({
+        self._headers = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "Authorization": f"Bearer {token}",
-        })
+        }
+        self._local = threading.local()
+        self._rate_lock = threading.Lock()
+        self._blocked_until = 0.0
+
+    def _session(self) -> requests.Session:
+        sess = getattr(self._local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers.update(self._headers)
+            self._local.session = sess
+        return sess
 
     def _get(self, url: str, params: dict | None = None) -> requests.Response:
         last_exc = None
         for attempt in range(8):
+            wait_until = self._blocked_until
+            now = time.time()
+            if wait_until > now:
+                time.sleep(wait_until - now)
             try:
-                r = self.session.get(url, params=params, timeout=30)
+                r = self._session().get(url, params=params, timeout=30)
             except requests.exceptions.RequestException as e:
                 # cortes de red transitorios (RemoteDisconnected, timeouts, DNS...).
                 last_exc = e
@@ -83,11 +99,16 @@ class _GitHub:
                 time.sleep(wait)
                 continue
             # rate-limit: si quedan 0 llamadas, esperar hasta el reset.
-            if r.status_code == 403 and r.headers.get("X-RateLimit-Remaining") == "0":
+            if r.status_code in (403, 429) and (
+                r.headers.get("X-RateLimit-Remaining") == "0" or r.status_code == 429
+            ):
                 reset = int(r.headers.get("X-RateLimit-Reset", time.time() + 60))
-                wait = max(5, reset - int(time.time()) + 2)
-                logger.warning("Rate-limit agotado; esperando {}s...", wait)
-                time.sleep(wait)
+                with self._rate_lock:
+                    target = float(max(time.time() + 5, reset + 2))
+                    if target > self._blocked_until:
+                        self._blocked_until = target
+                        logger.warning("Rate-limit agotado; esperando {}s...", int(target - time.time()))
+                time.sleep(max(1.0, self._blocked_until - time.time()))
                 continue
             if r.status_code in (500, 502, 503, 504):
                 time.sleep(min(60, 2 ** attempt))
@@ -177,6 +198,11 @@ def main() -> None:
     p.add_argument("--train-csv", default=None, help="CSV de train (default: config 17-set)")
     p.add_argument("--test-csv", default=None, help="CSV de test (default: config 17-set)")
     p.add_argument("--out-suffix", default="", help="sufijo de salida, p.ej. '_50' → openj9_interactions_50.parquet")
+    p.add_argument("--repo", default=None, help="repositorio GitHub owner/repo (default: config openj9_gh_repo)")
+    p.add_argument("--raw-dir", default=None, help="directorio caché de JSON crudos (default: artifacts/openj9/raw)")
+    p.add_argument("--out-dir", default=None, help="directorio de salida para parquets (default: artifacts/openj9)")
+    p.add_argument("--prefix", default="openj9", help="prefijo de archivos parquet de salida (default: openj9)")
+    p.add_argument("--workers", type=int, default=1, help="hilos concurrentes para descarga (default: 1)")
     args = p.parse_args()
 
     cfg = settings
@@ -188,36 +214,57 @@ def main() -> None:
             "Token de lectura pública basta."
         )
 
-    raw_dir = cfg.openj9_dir / "raw"
+    from pathlib import Path
+    out_dir = Path(args.out_dir) if args.out_dir else cfg.openj9_dir
+    raw_dir = Path(args.raw_dir) if args.raw_dir else (out_dir / "raw")
     raw_dir.mkdir(parents=True, exist_ok=True)
 
-    from pathlib import Path
     train_csv = Path(args.train_csv) if args.train_csv else cfg.openj9_train_csv
     test_csv = Path(args.test_csv) if args.test_csv else cfg.openj9_test_csv
-    inter_out = cfg.openj9_dir / f"openj9_interactions{args.out_suffix}.parquet"
-    meta_out = cfg.openj9_dir / f"openj9_issue_meta{args.out_suffix}.parquet"
+    inter_out = out_dir / f"{args.prefix}_interactions{args.out_suffix}.parquet"
+    meta_out = out_dir / f"{args.prefix}_issue_meta{args.out_suffix}.parquet"
+    gh_repo = args.repo or cfg.openj9_gh_repo
 
     issues = _issue_numbers(train_csv, test_csv)
     if args.smoke:
         issues = issues[: args.smoke]
-    logger.info("Minando {} issues de {}...", len(issues), cfg.openj9_gh_repo)
+    logger.info("Minando {} issues de {}...", len(issues), gh_repo)
 
-    gh = _GitHub(cfg.openj9_gh_repo, token, cfg)
+    gh = _GitHub(gh_repo, token, cfg)
     all_rows, meta_rows, failed = [], [], []
-    for i, n in enumerate(issues, 1):
-        try:
-            raw = _fetch_raw(gh, n, raw_dir)
-        except Exception as e:  # noqa: BLE001 - un issue no debe tumbar la corrida
-            logger.error("Issue {} falló tras reintentos ({}); se omite.", n, type(e).__name__)
-            failed.append(n)
-            continue
-        if raw is None:
-            continue
-        rows, meta = _to_rows(raw)
-        all_rows.extend(rows)
-        meta_rows.append(meta)
-        if i % 100 == 0:
-            logger.info("  {}/{} issues ({} interacciones)", i, len(issues), len(all_rows))
+    if args.workers <= 1:
+        for i, n in enumerate(issues, 1):
+            try:
+                raw = _fetch_raw(gh, n, raw_dir)
+            except Exception as e:  # noqa: BLE001 - un issue no debe tumbar la corrida
+                logger.error("Issue {} falló tras reintentos ({}); se omite.", n, type(e).__name__)
+                failed.append(n)
+                continue
+            if raw is None:
+                continue
+            rows, meta = _to_rows(raw)
+            all_rows.extend(rows)
+            meta_rows.append(meta)
+            if i % 100 == 0:
+                logger.info("  {}/{} issues ({} interacciones)", i, len(issues), len(all_rows))
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(_fetch_raw, gh, n, raw_dir): n for n in issues}
+            for i, fut in enumerate(concurrent.futures.as_completed(futures), 1):
+                n = futures[fut]
+                try:
+                    raw = fut.result()
+                except Exception as e:  # noqa: BLE001 - un issue no debe tumbar la corrida
+                    logger.error("Issue {} falló tras reintentos ({}); se omite.", n, type(e).__name__)
+                    failed.append(n)
+                    continue
+                if raw is None:
+                    continue
+                rows, meta = _to_rows(raw)
+                all_rows.extend(rows)
+                meta_rows.append(meta)
+                if i % 100 == 0:
+                    logger.info("  {}/{} issues ({} interacciones)", i, len(issues), len(all_rows))
     if failed:
         logger.warning("{} issues omitidos por error: {}", len(failed), failed[:20])
 
