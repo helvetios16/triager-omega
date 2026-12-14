@@ -15,6 +15,7 @@ Guía de navegación de la documentación técnica y experimental del proyecto.
 
 ## 2. Reportes Experimentales (`docs/experimental/`)
 
+- [**Matriz de Trazabilidad de la Tesis**](matriz_trazabilidad_tesis.md): Mapeo exacto Tabla $\leftrightarrow$ Script $\leftrightarrow$ Parámetros $\leftrightarrow$ Log/JSON sobre RTX 5060 Mobile (`omen`) para las Tablas `5.2–5.11`.
 - [**Resultados CBR en TypeScript**](experimental/typescript-cbr-resultados.md): Evaluación comparativa en Microsoft TypeScript (`Hit@1`, `Hit@5`, `Hit@10`, `MRR`).
 - [**Resultados y Mejoras IBR en OpenJ9**](experimental/openj9-mejoras-ibr-resultados.md): Decorrelación léxica (BM25), RRF, gating y retuning de *interaction points* en OpenJ9.
 - [**Explicación Comparativa OpenJ9**](experimental/openj9-comparativa-explicada.md): Resumen comparativo componente a componente frente a TriagerX.
