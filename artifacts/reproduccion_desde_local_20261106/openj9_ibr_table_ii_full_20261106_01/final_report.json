@@ -1,0 +1,129 @@
+{
+  "head": "148744c50cf5295edda96672b7e8a6e5e646084e",
+  "parameters": {
+    "ibr_top_k": 20,
+    "ibr_threshold": 0.4,
+    "ibr_decay": 0.01,
+    "ip_contribution": 1.5,
+    "ip_assignment": 0.5,
+    "ip_discussion": 0.2,
+    "temporal_policy": "strict",
+    "cbr_view": "distilled",
+    "cbr_mode": "hybrid",
+    "cbr_top_k": 30,
+    "cbr_tau": 2.0,
+    "cbr_vote": "sum",
+    "cbr_rrf_k": 60,
+    "cbr_max_length": 384,
+    "fusion_weight": 0.65,
+    "weight_selection": "fixed externally; not selected or tuned on validation"
+  },
+  "ibr_val": {
+    "reported_hits": {
+      "hit@1": 0.1988071570576541,
+      "hit@3": 0.3976143141153082,
+      "hit@5": 0.5009940357852882,
+      "hit@10": 0.6302186878727635,
+      "queries": 503,
+      "train_issues": 2845,
+      "coverage_raw_train": 1.0
+    },
+    "fusion_rank_metrics": {
+      "hit@1": 0.1988071570576541,
+      "hit@3": 0.3976143141153082,
+      "hit@5": 0.5009940357852882,
+      "hit@10": 0.6302186878727635,
+      "mrr": 0.34162144601308886
+    },
+    "coverage": {
+      "queries": 503,
+      "true_owner_positive_nis": 408,
+      "true_owner_nis_coverage": 0.8111332007952287
+    },
+    "temporal_exclusions": {
+      "excluded_no_valid_date": 0,
+      "excluded_future_or_equal": 17308,
+      "train_issues_without_valid_date": 0,
+      "current_assignee_lists_excluded_for_neighbor_issues": 10059
+    }
+  },
+  "ibr_test": {
+    "reported_hits": {
+      "hit@1": 0.2247191011235955,
+      "hit@3": 0.4307116104868914,
+      "hit@5": 0.5168539325842697,
+      "hit@10": 0.6310861423220974,
+      "queries": 534,
+      "train_issues": 3348,
+      "coverage_raw_train": 1.0
+    },
+    "fusion_rank_metrics": {
+      "hit@1": 0.2247191011235955,
+      "hit@3": 0.4307116104868914,
+      "hit@5": 0.5168539325842697,
+      "hit@10": 0.6310861423220974,
+      "mrr": 0.36635782446812915
+    },
+    "coverage": {
+      "queries": 534,
+      "true_owner_positive_nis": 444,
+      "true_owner_nis_coverage": 0.8314606741573034
+    },
+    "temporal_exclusions": {
+      "excluded_no_valid_date": 0,
+      "excluded_future_or_equal": 9041,
+      "train_issues_without_valid_date": 0,
+      "current_assignee_lists_excluded_for_neighbor_issues": 10642
+    }
+  },
+  "cbr_val": {
+    "hit@1": 0.2504970178926441,
+    "hit@3": 0.48906560636182905,
+    "hit@5": 0.6023856858846919,
+    "hit@10": 0.7236580516898609,
+    "mrr": 0.41011758708771634
+  },
+  "cbr_test": {
+    "hit@1": 0.30337078651685395,
+    "hit@3": 0.5074906367041199,
+    "hit@5": 0.6179775280898876,
+    "hit@10": 0.7322097378277154,
+    "mrr": 0.44368449231295864
+  },
+  "full_val_at_fixed_weight": {
+    "hit@1": 0.26043737574552683,
+    "hit@3": 0.5168986083499006,
+    "hit@5": 0.6242544731610338,
+    "hit@10": 0.7415506958250497,
+    "mrr": 0.42750468983399004
+  },
+  "full_test_at_fixed_weight": {
+    "hit@1": 0.31273408239700373,
+    "hit@3": 0.5243445692883895,
+    "hit@5": 0.6198501872659176,
+    "hit@10": 0.7397003745318352,
+    "mrr": 0.45625437961554743
+  },
+  "baseline_test_hit1": 0.30337078651685395,
+  "full_delta_hit1_vs_cbr": 0.00936329588014978,
+  "previous_full_test_hit1": 0.3146,
+  "delta_vs_previous_full": -0.0018659176029962588,
+  "paper_hit1": 0.327,
+  "elapsed_fusion_seconds": 36.1500902,
+  "ibr_timing": {
+    "elapsed_seconds": null,
+    "note": "Evaluator does not record start/end durations for IBR. Completion timestamps are recorded in log_completion_times_local; fusion elapsed seconds are measured."
+  },
+  "outputs": "artifacts\\reproduccion_desde_local_20261106\\openj9_ibr_table_ii_full_20261106_01",
+  "caveat": "Prior exploratory test-observed configurations; not an independent comparison. Strict temporal policy differs from original unfiltered algorithm; paper uses another partition.",
+  "log_completion_times_local": {
+    "val.log": "2026-11-08T13:37:34.340021-05:00",
+    "test.log": "2026-11-08T13:43:20.202619-05:00",
+    "fusion.log": "2026-11-08T13:45:12.423145-05:00"
+  },
+  "exit_codes": {
+    "val": 0,
+    "test": 0,
+    "fusion": 0
+  }
+}

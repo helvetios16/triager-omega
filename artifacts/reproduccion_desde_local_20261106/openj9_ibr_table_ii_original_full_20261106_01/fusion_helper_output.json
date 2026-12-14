@@ -1,0 +1,87 @@
+{
+  "protocol": "traininner->val selects fixed W_f by Hit@1, then MRR, then smaller weight; train->test evaluated only at selected weight",
+  "cbr": {
+    "mode": "hybrid",
+    "vote": "sum",
+    "top_k": 30,
+    "tau": 2.0,
+    "max_length": 384,
+    "rrf_k": 60,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "ibr_temporal_policies": {
+    "val": "original",
+    "test": "original"
+  },
+  "weights_tested_on_validation": [
+    0.65
+  ],
+  "validation": {
+    "cbr_only": {
+      "hit@1": 0.2504970178926441,
+      "hit@3": 0.48906560636182905,
+      "hit@5": 0.6023856858846919,
+      "hit@10": 0.7236580516898609,
+      "mrr": 0.41011758708771634
+    },
+    "ibr_only": {
+      "hit@1": 0.147117296222664,
+      "hit@3": 0.3797216699801193,
+      "hit@5": 0.4850894632206759,
+      "hit@10": 0.6679920477137177,
+      "mrr": 0.30891563237946723
+    },
+    "curve": [
+      {
+        "gate": null,
+        "weight": 0.65,
+        "metrics": {
+          "hit@1": 0.2524850894632207,
+          "hit@3": 0.5029821073558648,
+          "hit@5": 0.6302186878727635,
+          "hit@10": 0.731610337972167,
+          "mrr": 0.41822741921524204
+        }
+      }
+    ],
+    "selected_weight": 0.65
+  },
+  "test": {
+    "cbr_only": {
+      "hit@1": 0.30337078651685395,
+      "hit@3": 0.5074906367041199,
+      "hit@5": 0.6179775280898876,
+      "hit@10": 0.7322097378277154,
+      "mrr": 0.44368449231295864
+    },
+    "ibr_only": {
+      "hit@1": 0.20973782771535582,
+      "hit@3": 0.45692883895131087,
+      "hit@5": 0.5711610486891385,
+      "hit@10": 0.700374531835206,
+      "mrr": 0.37660263296616625
+    },
+    "selected_weight": 0.65,
+    "metrics": {
+      "hit@1": 0.3089887640449438,
+      "hit@3": 0.5318352059925093,
+      "hit@5": 0.6329588014981273,
+      "hit@10": 0.7602996254681648,
+      "mrr": 0.46028774173727854
+    }
+  },
+  "inputs": {
+    "traininner_csv": "artifacts\\openj9\\openj9_traininner_50.csv",
+    "val_csv": "artifacts\\openj9\\openj9_val_50.csv",
+    "train_csv": "artifacts\\openj9\\openj9_train_50.csv",
+    "test_csv": "artifacts\\openj9\\openj9_test_50.csv",
+    "val_ibr": "artifacts\\reproduccion_desde_local_20261106\\openj9_ibr_table_ii_original_full_20261106_01\\val_scores.json",
+    "test_ibr": "artifacts\\reproduccion_desde_local_20261106\\openj9_ibr_table_ii_original_full_20261106_01\\test_scores.json"
+  },
+  "cbr_view_inputs": {
+    "cbr_traininner_csv": "artifacts\\reproduccion_desde_local_20261106\\openj9_full_views_20261106_02\\views\\traininner_distilled.csv",
+    "cbr_val_csv": "artifacts\\reproduccion_desde_local_20261106\\openj9_full_views_20261106_02\\views\\val_distilled.csv",
+    "cbr_train_csv": "artifacts\\reproduccion_desde_local_20261106\\openj9_full_views_20261106_02\\views\\train_distilled.csv",
+    "cbr_test_csv": "artifacts\\reproduccion_desde_local_20261106\\openj9_full_views_20261106_02\\views\\test_distilled.csv"
+  }
+}

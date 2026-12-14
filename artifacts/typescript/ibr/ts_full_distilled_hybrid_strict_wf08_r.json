@@ -1,0 +1,87 @@
+{
+  "protocol": "traininner->val selects fixed W_f by Hit@1, then MRR, then smaller weight; train->test evaluated only at selected weight",
+  "cbr": {
+    "mode": "hybrid",
+    "vote": "sum",
+    "top_k": 50,
+    "tau": 2.0,
+    "max_length": 384,
+    "rrf_k": 60,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "ibr_temporal_policies": {
+    "val": "strict",
+    "test": "strict"
+  },
+  "weights_tested_on_validation": [
+    0.8
+  ],
+  "validation": {
+    "cbr_only": {
+      "hit@1": 0.3147896879240163,
+      "hit@3": 0.47829036635006783,
+      "hit@5": 0.5739484396200815,
+      "hit@10": 0.7075983717774763,
+      "mrr": 0.440611656007265
+    },
+    "ibr_only": {
+      "hit@1": 0.25508819538670285,
+      "hit@3": 0.45047489823609227,
+      "hit@5": 0.5413839891451832,
+      "hit@10": 0.6648575305291723,
+      "mrr": 0.3941242845699847
+    },
+    "curve": [
+      {
+        "gate": null,
+        "weight": 0.8,
+        "metrics": {
+          "hit@1": 0.32157394843962006,
+          "hit@3": 0.49796472184531887,
+          "hit@5": 0.5936227951153324,
+          "hit@10": 0.7252374491180461,
+          "mrr": 0.4516613617641828
+        }
+      }
+    ],
+    "selected_weight": 0.8
+  },
+  "test": {
+    "cbr_only": {
+      "hit@1": 0.32823741007194246,
+      "hit@3": 0.5044964028776978,
+      "hit@5": 0.5926258992805755,
+      "hit@10": 0.7230215827338129,
+      "mrr": 0.45352010757283173
+    },
+    "ibr_only": {
+      "hit@1": 0.3012589928057554,
+      "hit@3": 0.5368705035971223,
+      "hit@5": 0.6303956834532374,
+      "hit@10": 0.710431654676259,
+      "mrr": 0.4505119649562018
+    },
+    "selected_weight": 0.8,
+    "metrics": {
+      "hit@1": 0.35251798561151076,
+      "hit@3": 0.5611510791366906,
+      "hit@5": 0.6384892086330936,
+      "hit@10": 0.7392086330935251,
+      "mrr": 0.48625082175168854
+    }
+  },
+  "inputs": {
+    "traininner_csv": "artifacts\\typescript\\splits_ibr\\ts_traininner_raw.csv",
+    "val_csv": "artifacts\\typescript\\splits_ibr\\ts_val_raw.csv",
+    "train_csv": "artifacts\\typescript\\splits_ibr\\ts_train_raw.csv",
+    "test_csv": "artifacts\\typescript\\splits_ibr\\ts_test_raw.csv",
+    "val_ibr": "artifacts\\typescript\\ibr\\ts_ibr_val_strict_scores.json",
+    "test_ibr": "artifacts\\typescript\\ibr\\ts_ibr_test_strict_scores.json"
+  },
+  "cbr_view_inputs": {
+    "cbr_traininner_csv": "artifacts\\typescript\\splits_ibr\\traininner_distilled.csv",
+    "cbr_val_csv": "artifacts\\typescript\\splits_ibr\\val_distilled.csv",
+    "cbr_train_csv": "artifacts\\typescript\\splits_ibr\\train_distilled.csv",
+    "cbr_test_csv": "artifacts\\typescript\\splits_ibr\\test_distilled.csv"
+  }
+}

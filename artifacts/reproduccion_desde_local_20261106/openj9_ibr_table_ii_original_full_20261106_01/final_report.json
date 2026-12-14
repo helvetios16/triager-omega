@@ -1,0 +1,120 @@
+{
+  "head": "148744c50cf5295edda96672b7e8a6e5e646084e",
+  "parameters": {
+    "ibr_top_k": 20,
+    "ibr_threshold": 0.4,
+    "ibr_decay": 0.01,
+    "ip_contribution": 1.5,
+    "ip_assignment": 0.5,
+    "ip_discussion": 0.2,
+    "temporal_policy": "original",
+    "cbr_view": "distilled",
+    "cbr_mode": "hybrid",
+    "cbr_top_k": 30,
+    "cbr_tau": 2.0,
+    "cbr_vote": "sum",
+    "cbr_rrf_k": 60,
+    "cbr_max_length": 384,
+    "fusion_weight": 0.65,
+    "weight_selection": "fixed externally, not selected on validation"
+  },
+  "ibr_val": {
+    "reported_hits": {
+      "hit@1": 0.147117296222664,
+      "hit@3": 0.3797216699801193,
+      "hit@5": 0.4850894632206759,
+      "hit@10": 0.6679920477137177,
+      "queries": 503,
+      "train_issues": 2845,
+      "coverage_raw_train": 1.0
+    },
+    "fusion_rank_metrics": {
+      "hit@1": 0.147117296222664,
+      "hit@3": 0.3797216699801193,
+      "hit@5": 0.4850894632206759,
+      "hit@10": 0.6679920477137177,
+      "mrr": 0.30891563237946723
+    },
+    "true_owner_nis_coverage": {
+      "queries": 503,
+      "true_owner_positive_nis": 427,
+      "true_owner_nis_coverage": 0.8489065606361829
+    },
+    "temporal_exclusions": {
+      "excluded_no_valid_date": 0,
+      "excluded_future_or_equal": 0,
+      "train_issues_without_valid_date": 0,
+      "current_assignee_lists_excluded_for_neighbor_issues": 0
+    }
+  },
+  "ibr_test": {
+    "reported_hits": {
+      "hit@1": 0.20973782771535582,
+      "hit@3": 0.45692883895131087,
+      "hit@5": 0.5711610486891385,
+      "hit@10": 0.700374531835206,
+      "queries": 534,
+      "train_issues": 3348,
+      "coverage_raw_train": 1.0
+    },
+    "fusion_rank_metrics": {
+      "hit@1": 0.20973782771535582,
+      "hit@3": 0.45692883895131087,
+      "hit@5": 0.5711610486891385,
+      "hit@10": 0.700374531835206,
+      "mrr": 0.37660263296616625
+    },
+    "true_owner_nis_coverage": {
+      "queries": 534,
+      "true_owner_positive_nis": 463,
+      "true_owner_nis_coverage": 0.8670411985018727
+    },
+    "temporal_exclusions": {
+      "excluded_no_valid_date": 0,
+      "excluded_future_or_equal": 0,
+      "train_issues_without_valid_date": 0,
+      "current_assignee_lists_excluded_for_neighbor_issues": 0
+    }
+  },
+  "cbr_val": {
+    "hit@1": 0.2504970178926441,
+    "hit@3": 0.48906560636182905,
+    "hit@5": 0.6023856858846919,
+    "hit@10": 0.7236580516898609,
+    "mrr": 0.41011758708771634
+  },
+  "cbr_test": {
+    "hit@1": 0.30337078651685395,
+    "hit@3": 0.5074906367041199,
+    "hit@5": 0.6179775280898876,
+    "hit@10": 0.7322097378277154,
+    "mrr": 0.44368449231295864
+  },
+  "full_val_fixed_weight": {
+    "hit@1": 0.2524850894632207,
+    "hit@3": 0.5029821073558648,
+    "hit@5": 0.6302186878727635,
+    "hit@10": 0.731610337972167,
+    "mrr": 0.41822741921524204
+  },
+  "full_test_fixed_weight": {
+    "hit@1": 0.3089887640449438,
+    "hit@3": 0.5318352059925093,
+    "hit@5": 0.6329588014981273,
+    "hit@10": 0.7602996254681648,
+    "mrr": 0.46028774173727854
+  },
+  "cbr_test_hit1_expected": 0.3034,
+  "cbr_test_hit1_actual": 0.30337078651685395,
+  "cbr_baseline_matches": true,
+  "strict_full_test_hit1": 0.31273408239700373,
+  "delta_full_test_hit1_vs_strict": -0.0037453183520599342,
+  "elapsed_fusion_seconds": 36.1245328,
+  "ibr_elapsed_seconds": null,
+  "timing_note": "IBR evaluator does not record elapsed time; per-stage logs and timestamps retained.",
+  "caveats": [
+    "Original temporal policy uses full timelines/current assignees and can include future events.",
+    "Strict vs original changes multiple temporal restrictions, so the metric delta is not causal attribution."
+  ],
+  "outputs": "artifacts\\reproduccion_desde_local_20261106\\openj9_ibr_table_ii_original_full_20261106_01"
+}

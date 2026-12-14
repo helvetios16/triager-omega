@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "hit@1": 0.17892644135188868,
+    "hit@3": 0.3697813121272366,
+    "hit@5": 0.4731610337972167,
+    "hit@10": 0.5745526838966203,
+    "queries": 503,
+    "train_issues": 2845,
+    "coverage_raw_train": 1.0
+  },
+  "parameters": {
+    "top_k": 15,
+    "threshold": 0.6,
+    "decay": 0.01,
+    "contribution": 1.5,
+    "assignment": 0.5,
+    "discussion": 0.1,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "data": {
+    "train_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_traininner_50.csv",
+    "test_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_val_50.csv",
+    "meta": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_issue_meta_50.parquet",
+    "raw_dir": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\raw",
+    "triagerx_source": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triagerX\\triagerx\\system\\triagerx.py"
+  },
+  "temporal_policy": "strict",
+  "temporal_exclusions": {
+    "excluded_no_valid_date": 0,
+    "excluded_future_or_equal": 12413,
+    "train_issues_without_valid_date": 0,
+    "current_assignee_lists_excluded_for_neighbor_issues": 6802
+  },
+  "temporal_note": "TriagerX scoring retained. Query checkpoints remain truncated to day as in the original grid. Strict mode filters neighbor timeline events to valid UTC created_at strictly before the full query timestamp; all current assignee lists are excluded because historical assignment times are unavailable. TriagerX infers last_assignment heuristically from retained PR/commit events; this is not observed assignment history."
+}

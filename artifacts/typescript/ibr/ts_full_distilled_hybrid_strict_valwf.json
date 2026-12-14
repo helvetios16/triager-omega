@@ -1,0 +1,219 @@
+{
+  "protocol": "traininner->val selects fixed W_f by Hit@1, then MRR, then smaller weight; train->test evaluated only at selected weight",
+  "cbr": {
+    "mode": "hybrid",
+    "vote": "sum",
+    "top_k": 50,
+    "tau": 2.0,
+    "max_length": 384,
+    "rrf_k": 60,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "ibr_temporal_policies": {
+    "val": "strict",
+    "test": "strict"
+  },
+  "weights_tested_on_validation": [
+    0.0,
+    0.1,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "validation": {
+    "cbr_only": {
+      "hit@1": 0.3147896879240163,
+      "hit@3": 0.47829036635006783,
+      "hit@5": 0.5739484396200815,
+      "hit@10": 0.7075983717774763,
+      "mrr": 0.440611656007265
+    },
+    "ibr_only": {
+      "hit@1": 0.25508819538670285,
+      "hit@3": 0.45047489823609227,
+      "hit@5": 0.5413839891451832,
+      "hit@10": 0.6648575305291723,
+      "mrr": 0.3941242845699847
+    },
+    "curve": [
+      {
+        "gate": null,
+        "weight": 0.0,
+        "metrics": {
+          "hit@1": 0.3147896879240163,
+          "hit@3": 0.47829036635006783,
+          "hit@5": 0.5739484396200815,
+          "hit@10": 0.7075983717774763,
+          "mrr": 0.440611656007265
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.1,
+        "metrics": {
+          "hit@1": 0.3113975576662144,
+          "hit@3": 0.48100407055630934,
+          "hit@5": 0.5841248303934871,
+          "hit@10": 0.7265943012211669,
+          "mrr": 0.44172548976526044
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.2,
+        "metrics": {
+          "hit@1": 0.3120759837177748,
+          "hit@3": 0.4891451831750339,
+          "hit@5": 0.5888738127544098,
+          "hit@10": 0.7299864314789688,
+          "mrr": 0.4445600999090186
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.25,
+        "metrics": {
+          "hit@1": 0.31275440976933516,
+          "hit@3": 0.4918588873812754,
+          "hit@5": 0.5943012211668928,
+          "hit@10": 0.7279511533242876,
+          "mrr": 0.44597406732696215
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.3,
+        "metrics": {
+          "hit@1": 0.31614654002713705,
+          "hit@3": 0.49118046132971505,
+          "hit@5": 0.592944369063772,
+          "hit@10": 0.728629579375848,
+          "mrr": 0.44796019972347373
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.4,
+        "metrics": {
+          "hit@1": 0.3141112618724559,
+          "hit@3": 0.494572591587517,
+          "hit@5": 0.5943012211668928,
+          "hit@10": 0.7306648575305291,
+          "mrr": 0.44796469485936924
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.5,
+        "metrics": {
+          "hit@1": 0.3141112618724559,
+          "hit@3": 0.49592944369063774,
+          "hit@5": 0.6004070556309362,
+          "hit@10": 0.728629579375848,
+          "mrr": 0.4494918085621303
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.6,
+        "metrics": {
+          "hit@1": 0.31546811397557667,
+          "hit@3": 0.49592944369063774,
+          "hit@5": 0.6031207598371777,
+          "hit@10": 0.7265943012211669,
+          "mrr": 0.4494287976676431
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.7,
+        "metrics": {
+          "hit@1": 0.3181818181818182,
+          "hit@3": 0.4966078697421981,
+          "hit@5": 0.5997286295793759,
+          "hit@10": 0.7259158751696065,
+          "mrr": 0.4507819575783442
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.8,
+        "metrics": {
+          "hit@1": 0.32157394843962006,
+          "hit@3": 0.49796472184531887,
+          "hit@5": 0.5936227951153324,
+          "hit@10": 0.7252374491180461,
+          "mrr": 0.4516613617641828
+        }
+      },
+      {
+        "gate": null,
+        "weight": 0.9,
+        "metrics": {
+          "hit@1": 0.3181818181818182,
+          "hit@3": 0.4966078697421981,
+          "hit@5": 0.592944369063772,
+          "hit@10": 0.7238805970149254,
+          "mrr": 0.4496630570496796
+        }
+      },
+      {
+        "gate": null,
+        "weight": 1.0,
+        "metrics": {
+          "hit@1": 0.31614654002713705,
+          "hit@3": 0.4925373134328358,
+          "hit@5": 0.5922659430122117,
+          "hit@10": 0.7245590230664858,
+          "mrr": 0.44869090777531234
+        }
+      }
+    ],
+    "selected_weight": 0.8
+  },
+  "test": {
+    "cbr_only": {
+      "hit@1": 0.32823741007194246,
+      "hit@3": 0.5044964028776978,
+      "hit@5": 0.5926258992805755,
+      "hit@10": 0.7230215827338129,
+      "mrr": 0.45352010757283173
+    },
+    "ibr_only": {
+      "hit@1": 0.3012589928057554,
+      "hit@3": 0.5368705035971223,
+      "hit@5": 0.6303956834532374,
+      "hit@10": 0.710431654676259,
+      "mrr": 0.4505119649562018
+    },
+    "selected_weight": 0.8,
+    "metrics": {
+      "hit@1": 0.35251798561151076,
+      "hit@3": 0.5611510791366906,
+      "hit@5": 0.6384892086330936,
+      "hit@10": 0.7392086330935251,
+      "mrr": 0.48625082175168854
+    }
+  },
+  "inputs": {
+    "traininner_csv": "artifacts\\typescript\\splits_ibr\\ts_traininner_raw.csv",
+    "val_csv": "artifacts\\typescript\\splits_ibr\\ts_val_raw.csv",
+    "train_csv": "artifacts\\typescript\\splits_ibr\\ts_train_raw.csv",
+    "test_csv": "artifacts\\typescript\\splits_ibr\\ts_test_raw.csv",
+    "val_ibr": "artifacts\\typescript\\ibr\\ts_ibr_val_strict_scores.json",
+    "test_ibr": "artifacts\\typescript\\ibr\\ts_ibr_test_strict_scores.json"
+  },
+  "cbr_view_inputs": {
+    "cbr_traininner_csv": "artifacts\\typescript\\splits_ibr\\traininner_distilled.csv",
+    "cbr_val_csv": "artifacts\\typescript\\splits_ibr\\val_distilled.csv",
+    "cbr_train_csv": "artifacts\\typescript\\splits_ibr\\train_distilled.csv",
+    "cbr_test_csv": "artifacts\\typescript\\splits_ibr\\test_distilled.csv"
+  }
+}

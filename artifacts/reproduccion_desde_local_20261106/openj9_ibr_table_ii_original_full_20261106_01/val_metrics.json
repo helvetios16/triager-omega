@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "hit@1": 0.147117296222664,
+    "hit@3": 0.3797216699801193,
+    "hit@5": 0.4850894632206759,
+    "hit@10": 0.6679920477137177,
+    "queries": 503,
+    "train_issues": 2845,
+    "coverage_raw_train": 1.0
+  },
+  "parameters": {
+    "top_k": 20,
+    "threshold": 0.4,
+    "decay": 0.01,
+    "contribution": 1.5,
+    "assignment": 0.5,
+    "discussion": 0.2,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "data": {
+    "train_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_traininner_50.csv",
+    "test_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_val_50.csv",
+    "meta": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_issue_meta_50.parquet",
+    "raw_dir": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\raw",
+    "triagerx_source": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triagerX\\triagerx\\system\\triagerx.py"
+  },
+  "temporal_policy": "original",
+  "temporal_exclusions": {
+    "excluded_no_valid_date": 0,
+    "excluded_future_or_equal": 0,
+    "train_issues_without_valid_date": 0,
+    "current_assignee_lists_excluded_for_neighbor_issues": 0
+  },
+  "temporal_note": "Original behavior retained: checkpoints are created_at truncated to day and full timelines/current assignees are used, so future-event leakage is possible."
+}

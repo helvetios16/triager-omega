@@ -1,0 +1,28 @@
+{
+  "metrics": {
+    "hit@1": 0.22284644194756553,
+    "hit@3": 0.41198501872659177,
+    "hit@5": 0.5374531835205992,
+    "hit@10": 0.6573033707865169,
+    "queries": 534,
+    "train_issues": 3348,
+    "coverage_raw_train": 1.0
+  },
+  "parameters": {
+    "top_k": 15,
+    "threshold": 0.6,
+    "decay": 0.01,
+    "contribution": 1.5,
+    "assignment": 0.5,
+    "discussion": 0.1,
+    "model": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "data": {
+    "train_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_train_50.csv",
+    "test_csv": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_test_50.csv",
+    "meta": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triager-omega\\artifacts\\openj9\\openj9_issue_meta_50.parquet",
+    "raw_dir": "artifacts\\openj9\\raw",
+    "triagerx_source": "C:\\Users\\OMEN\\Documents\\Programacion\\Python\\triagerX\\triagerx\\system\\triagerx.py"
+  },
+  "temporal_note": "TriagerX original scoring retained. Each query checkpoint is created_at truncated to day; complete timeline events are retained, including events later than the query, so future-event leakage is possible."
+}
